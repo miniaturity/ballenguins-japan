@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b5ytepc6h7sxc"]
+
+[ext_resource type="PackedScene" uid="uid://bsw53k5m5kait" path="res://penguino.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node2D" unique_id=162429985]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1334490232]
+
+[node name="Penguino" parent="." unique_id=1987956470 instance=ExtResource("1_ig7tw")]
+position = Vector2(0, 205)
+scale = Vector2(5, 5)
+speed = 400.0
+maxHorizontal = 400.0

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dxqpqyp15yyju"]
+
+[ext_resource type="Texture2D" uid="uid://bfy0vvhghmvtr" path="res://Small Map Idea.png" id="1_krgph"]
+
+[node name="SmallMapIdea" type="Sprite2D" unique_id=259743256]
+scale = Vector2(10, 10)
+texture = ExtResource("1_krgph")

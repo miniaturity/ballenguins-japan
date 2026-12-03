@@ -1,8 +1,17 @@
 [gd_scene format=3 uid="uid://bsw53k5m5kait"]
 
-[ext_resource type="Script" uid="uid://dmrj4cos2hnwl" path="res://character_body_2d.gd" id="1_7j7qt"]
+[ext_resource type="Script" uid="uid://dmrj4cos2hnwl" path="res://character_body_2d.gd" id="1_raku2"]
+[ext_resource type="Texture2D" uid="uid://b3ohpcpi08fv4" path="res://Penguino.png" id="2_lx54u"]
 
-[node name="Node2D" type="Node2D" unique_id=1778707104]
+[sub_resource type="CircleShape2D" id="CircleShape2D_81axj"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1045652607]
-script = ExtResource("1_7j7qt")
+[node name="Penguino" type="CharacterBody2D" unique_id=1122438305]
+scale = Vector2(10, 10)
+script = ExtResource("1_raku2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=695950689]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_lx54u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1434463397]
+shape = SubResource("CircleShape2D_81axj")
