@@ -47,11 +47,6 @@ position = Vector2(2, -3.7)
 scale = Vector2(0.86657876, 1.1130176)
 shape = SubResource("CircleShape2D_krgph")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CircleCast2/CollisionShape2D" unique_id=1634260788]
-position = Vector2(2, -3.7)
-scale = Vector2(0.86657876, 1.1130176)
-shape = SubResource("CircleShape2D_krgph")
-
 [node name="CircleCast" type="Area2D" parent="." unique_id=1783792123]
 position = Vector2(-4.7, -170.99998)
 collision_layer = 2

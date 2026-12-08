@@ -43,6 +43,8 @@ Right={
 
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Obstacles"
+2d_physics/layer_3="Balloon"
+2d_physics/layer_4="Balloon Objects"
 
 [physics]
 
@@ -50,4 +52,6 @@ Right={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+2d/snap/snap_2d_transforms_to_pixel=true

@@ -3,6 +3,26 @@
 [ext_resource type="PackedScene" uid="uid://bsw53k5m5kait" path="res://penguino.tscn" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://cltpiaps1jhhu" path="res://game_manager.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dxqpqyp15yyju" path="res://small_map_idea.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://brktnlfjjc2uo" path="res://balloon.tscn" id="4_1bvp3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1bvp3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
+size = Vector2(90.5, 650.5)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_81axj"]
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(1264, 72)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lquwl"]
+size = Vector2(77, 645)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7mycd"]
+bounce = 0.4
 
 [node name="Main" type="Node2D" unique_id=162429985]
 
@@ -15,12 +35,56 @@ scale = Vector2(5, 5)
 speed = 400.0
 maxHorizontal = 400.0
 
-[node name="GameManager" type="Node2D" parent="." unique_id=2065551472 node_paths=PackedStringArray("Map")]
+[node name="GameManager" type="Node2D" parent="." unique_id=2065551472 node_paths=PackedStringArray("Map", "Balloon")]
 z_index = -1
 script = ExtResource("2_0xm2m")
 ScrollSpeed = 300.0
 Map = NodePath("../SmallMapIdea")
+Balloon = NodePath("../Balloon")
 
 [node name="SmallMapIdea" parent="." unique_id=259743256 instance=ExtResource("3_h2yge")]
-position = Vector2(-18, -1138)
+position = Vector2(0, -1138)
 scale = Vector2(2, 2)
+
+[node name="Balloon" parent="." unique_id=65331521 instance=ExtResource("4_1bvp3")]
+z_index = 2
+position = Vector2(-8, 192)
+mass = 0.5
+gravity_scale = 0.4
+
+[node name="Right Wall" type="StaticBody2D" parent="." unique_id=2074606858]
+collision_layer = 8
+collision_mask = 4
+physics_material_override = SubResource("PhysicsMaterial_1bvp3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right Wall" unique_id=201636259]
+position = Vector2(602.75, 5.25)
+shape = SubResource("RectangleShape2D_told4")
+
+[node name="FrontWall" type="StaticBody2D" parent="." unique_id=1093800944]
+collision_layer = 8
+collision_mask = 4
+physics_material_override = SubResource("PhysicsMaterial_81axj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontWall" unique_id=1724791453]
+position = Vector2(-32, -324)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=64544599]
+collision_layer = 8
+collision_mask = 4
+physics_material_override = SubResource("PhysicsMaterial_lquwl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=850258497]
+position = Vector2(-609.5, 5.5)
+shape = SubResource("RectangleShape2D_lquwl")
+
+[node name="FrontWall2" type="StaticBody2D" parent="." unique_id=876811755]
+position = Vector2(0, 616)
+collision_layer = 8
+collision_mask = 4
+physics_material_override = SubResource("PhysicsMaterial_7mycd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrontWall2" unique_id=515775130]
+position = Vector2(-4, -308)
+shape = SubResource("RectangleShape2D_1bvp3")
