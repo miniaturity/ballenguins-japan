@@ -15,6 +15,9 @@ func _physics_process(delta: float):
 	if Input.is_action_pressed("Right") and position.x < maxHorizontal:
 		dir.x = 1
 	velocity = dir * speed
-	print(dir)
 	move_and_slide()
 		
+
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	print("Dead")

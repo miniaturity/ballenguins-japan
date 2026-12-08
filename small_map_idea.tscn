@@ -2,6 +2,60 @@
 
 [ext_resource type="Texture2D" uid="uid://bfy0vvhghmvtr" path="res://Small Map Idea.png" id="1_krgph"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_81axj"]
+size = Vector2(240.42609, 14.043711)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_told4"]
+size = Vector2(176.56703, 82.32474)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_krgph"]
+radius = 43.552418
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_told4"]
+radius = 81.5206
+
 [node name="SmallMapIdea" type="Sprite2D" unique_id=259743256]
 scale = Vector2(10, 10)
 texture = ExtResource("1_krgph")
+
+[node name="SquareCast" type="Area2D" parent="." unique_id=2107591691]
+position = Vector2(155.79999, -339.9)
+scale = Vector2(0.93875, 1.4170048)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SquareCast" unique_id=1480891308]
+position = Vector2(-1.9706879, -0.952713)
+shape = SubResource("RectangleShape2D_81axj")
+
+[node name="SquareCast2" type="Area2D" parent="." unique_id=1573187450]
+position = Vector2(-196.9, 132.09999)
+scale = Vector2(0.8812517, 2.0079029)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SquareCast2" unique_id=740230416]
+position = Vector2(-4.76593, 2.6146698)
+scale = Vector2(0.99999964, 0.99999934)
+shape = SubResource("RectangleShape2D_told4")
+
+[node name="CircleCast2" type="Area2D" parent="." unique_id=1230323368]
+position = Vector2(109.09999, 254.89998)
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CircleCast2" unique_id=118343512]
+position = Vector2(2, -3.7)
+scale = Vector2(0.86657876, 1.1130176)
+shape = SubResource("CircleShape2D_krgph")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CircleCast2/CollisionShape2D" unique_id=1634260788]
+position = Vector2(2, -3.7)
+scale = Vector2(0.86657876, 1.1130176)
+shape = SubResource("CircleShape2D_krgph")
+
+[node name="CircleCast" type="Area2D" parent="." unique_id=1783792123]
+position = Vector2(-4.7, -170.99998)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CircleCast" unique_id=1453598160]
+scale = Vector2(0.93875015, 1.4170051)
+shape = SubResource("CircleShape2D_told4")

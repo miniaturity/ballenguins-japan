@@ -1,13 +1,26 @@
 [gd_scene format=3 uid="uid://b5ytepc6h7sxc"]
 
 [ext_resource type="PackedScene" uid="uid://bsw53k5m5kait" path="res://penguino.tscn" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cltpiaps1jhhu" path="res://game_manager.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dxqpqyp15yyju" path="res://small_map_idea.tscn" id="3_h2yge"]
 
 [node name="Main" type="Node2D" unique_id=162429985]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1334490232]
 
 [node name="Penguino" parent="." unique_id=1987956470 instance=ExtResource("1_ig7tw")]
+z_index = 1
 position = Vector2(0, 205)
 scale = Vector2(5, 5)
 speed = 400.0
 maxHorizontal = 400.0
+
+[node name="GameManager" type="Node2D" parent="." unique_id=2065551472 node_paths=PackedStringArray("Map")]
+z_index = -1
+script = ExtResource("2_0xm2m")
+ScrollSpeed = 300.0
+Map = NodePath("../SmallMapIdea")
+
+[node name="SmallMapIdea" parent="." unique_id=259743256 instance=ExtResource("3_h2yge")]
+position = Vector2(-18, -1138)
+scale = Vector2(2, 2)
